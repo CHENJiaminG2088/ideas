@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>21天冥想之旅 | 21-Day Meditation Journey ⭐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #fff9f0 0%, #ffe8d6 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated stars background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: gold;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+            opacity: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(218, 165, 32, 0.2);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .settings-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #d4a574 0%, #c89666 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+            z-index: 10;
+        }
+
+        .settings-icon:hover {
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 6px 20px rgba(212, 165, 116, 0.5);
+        }
+
+        .settings-icon::before {
+            content: '⚙️';
+            font-size: 1.5em;
+        }
+
+        .header h1 {
+            color: #d4a574;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(212, 165, 116, 0.3);
+        }
+
+        .header p {
+            color: #8b7355;
+            font-size: 1.1em;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(218, 165, 32, 0.15);
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #8b7355;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #f0e6d2;
+            border-radius: 12px;
+            font-size: 1em;
+            transition: all 0.3s;
+            background: #fffef9;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: #d4a574;
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.1);
+        }
+
+        .input-group textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #d4a574 0%, #c89666 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 165, 116, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #e8d4b8 0%, #d4c4a8 100%);
+            color: #6b5644;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .calendar-header {
+            text-align: center;
+            font-weight: 600;
+            color: #8b7355;
+            padding: 10px;
+            font-size: 0.9em;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: #fffef9;
+            border: 2px solid #f0e6d2;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            font-weight: 600;
+            color: #8b7355;
+        }
+
+        .calendar-day:hover {
+            border-color: #d4a574;
+            transform: scale(1.05);
+        }
+
+        .calendar-day.completed {
+            background: linear-gradient(135deg, #d4a574 0%, #c89666 100%);
+            color: white;
+            border-color: #d4a574;
+        }
+
+        .calendar-day.completed::after {
+            content: '⭐';
+            position: absolute;
+            font-size: 1.2em;
+        }
+
+        .calendar-day.today {
+            border: 3px solid #d4a574;
+            box-shadow: 0 0 15px rgba(212, 165, 116, 0.4);
+        }
+
+        .calendar-day.future {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .timer-display {
+            font-size: 4em;
+            font-weight: 700;
+            color: #d4a574;
+            text-align: center;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(212, 165, 116, 0.2);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .affirmation-box {
+            background: linear-gradient(135deg, #fff9f0 0%, #ffe8d6 100%);
+            border: 2px solid #d4a574;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .affirmation-box::before {
+            content: '⭐';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2em;
+            background: white;
+            padding: 0 10px;
+        }
+
+        .affirmation-text {
+            color: #6b5644;
+            font-size: 1.3em;
+            font-weight: 500;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #f0e6d2;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #d4a574 0%, #c89666 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .celebration {
+            text-align: center;
+        }
+
+        .celebration h2 {
+            color: #d4a574;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        #wordcloud {
+            width: 100%;
+            height: 400px;
+            margin: 30px 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #fff9f0 0%, #ffe8d6 100%);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid #d4a574;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: 700;
+            color: #d4a574;
+        }
+
+        .stat-label {
+            color: #8b7355;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .keyword-tag {
+            background: linear-gradient(135deg, #d4a574 0%, #c89666 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(212, 165, 116, 0.3);
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .timer-display {
+                font-size: 3em;
+            }
+            .calendar {
+                gap: 5px;
+            }
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f0e6d2;
+            border-top: 3px solid #d4a574;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Modal/Popup styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease;
+            position: relative;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal h2 {
+            color: #d4a574;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.8em;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            background: #f0e6d2;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            color: #8b7355;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: #d4a574;
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .settings-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .settings-option {
+            background: linear-gradient(135deg, #fff9f0 0%, #ffe8d6 100%);
+            border: 2px solid #f0e6d2;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .settings-option:hover {
+            border-color: #d4a574;
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.2);
+        }
+
+        .settings-option-icon {
+            font-size: 2em;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .settings-option-content {
+            flex: 1;
+        }
+
+        .settings-option-title {
+            font-weight: 600;
+            color: #6b5644;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .settings-option-desc {
+            color: #8b7355;
+            font-size: 0.9em;
+        }
+
+        .records-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .record-item {
+            background: #fffef9;
+            border: 1px solid #f0e6d2;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .record-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .record-day {
+            font-weight: 600;
+            color: #d4a574;
+            font-size: 1.1em;
+        }
+
+        .record-date {
+            color: #8b7355;
+            font-size: 0.9em;
+        }
+
+        .record-content {
+            color: #6b5644;
+            line-height: 1.6;
+        }
+
+        .record-meta {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #f0e6d2;
+            font-size: 0.9em;
+            color: #8b7355;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated stars -->
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <!-- Welcome/Goal Setting Page -->
+        <div id="welcomePage" class="hidden">
+            <div class="header">
+                <h1>✨ 21天冥想之旅 ✨</h1>
+                <h1>21-Day Meditation Journey</h1>
+                <p>开始你的内在探索 | Begin Your Inner Journey</p>
+            </div>
+            <div class="card">
+                <div class="input-group">
+                    <label>🎯 设定你的目标 | Set Your Goal</label>
+                    <input type="text" id="goalInput" placeholder="例如：获得自信、疗愈内在小孩、找到内心平静...">
+                </div>
+                <button class="btn" onclick="startJourney()">开始旅程 | Start Journey ⭐</button>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div id="dashboardPage" class="hidden">
+            <div class="header">
+                <div class="settings-icon" onclick="openSettings()" title="设置 | Settings"></div>
+                <h1>⭐ 我的冥想旅程 ⭐</h1>
+                <p id="goalDisplay"></p>
+            </div>
+
+            <!-- Progress -->
+            <div class="card">
+                <h3 style="color: #8b7355; margin-bottom: 15px;">📊 进度 | Progress</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar">0%</div>
+                </div>
+                <p style="text-align: center; color: #8b7355; margin-top: 10px;">
+                    <span id="completedDays">0</span> / 21 天完成 | Days Completed
+                </p>
+            </div>
+
+            <!-- Calendar -->
+            <div class="card">
+                <h3 style="color: #8b7355; margin-bottom: 15px;">📅 打卡日历 | Check-in Calendar</h3>
+                <div class="calendar" id="calendar"></div>
+            </div>
+
+            <!-- Start Today's Meditation -->
+            <div class="card" id="startCard">
+                <h3 style="color: #8b7355; margin-bottom: 20px;">🧘‍♀️ 今日冥想 | Today's Meditation</h3>
+                <button class="btn" onclick="startMeditation()">开始今天的冥想 | Start Today's Session ⭐</button>
+            </div>
+        </div>
+
+        <!-- Meditation Session Page -->
+        <div id="meditationPage" class="hidden">
+            <div class="header">
+                <h1>🧘‍♀️ 冥想中 | Meditating</h1>
+                <p>第 <span id="currentDay"></span> 天 | Day <span id="currentDayEn"></span></p>
+            </div>
+
+            <div class="card">
+                <div class="input-group">
+                    <label>📝 今日冥想方式 | Today's Meditation Method</label>
+                    <input type="text" id="methodInput" placeholder="例如：2.0版本视觉化、正念呼吸、身体扫描...">
+                </div>
+
+                <div class="timer-display" id="timerDisplay">00:00:00</div>
+
+                <div class="timer-controls">
+                    <button class="btn" id="startTimerBtn" onclick="startTimer()">开始计时 | Start ⭐</button>
+                    <button class="btn btn-secondary hidden" id="pauseTimerBtn" onclick="pauseTimer()">暂停 | Pause</button>
+                    <button class="btn btn-secondary hidden" id="resumeTimerBtn" onclick="resumeTimer()">继续 | Resume</button>
+                    <button class="btn" id="endTimerBtn" onclick="endMeditation()" disabled style="opacity: 0.5;">结束 | End</button>
+                </div>
+
+                <p style="text-align: center; color: #8b7355; margin-top: 20px; font-style: italic;">
+                    💫 计时器在后台运行，你可以切换到其他页面<br>
+                    Timer runs in background, you can switch tabs
+                </p>
+            </div>
+        </div>
+
+        <!-- Gain Note Page -->
+        <div id="gainNotePage" class="hidden">
+            <div class="header">
+                <h1>✨ 今日收获 | Today's Gains</h1>
+            </div>
+
+            <div class="card">
+                <div class="input-group">
+                    <label>📖 记录你的感悟与收获 | Record Your Insights and Gains</label>
+                    <textarea id="gainNoteInput" placeholder="今天的冥想让我...&#10;我感受到...&#10;我学到了..."></textarea>
+                </div>
+
+                <button class="btn" onclick="saveGainNote()">保存并完成打卡 | Save & Complete ⭐</button>
+            </div>
+        </div>
+
+        <!-- Affirmation Display -->
+        <div id="affirmationPage" class="hidden">
+            <div class="header">
+                <h1>🌟 今日肯定语 | Daily Affirmation</h1>
+            </div>
+
+            <div class="card">
+                <div class="affirmation-box">
+                    <div class="affirmation-text" id="affirmationText"></div>
+                </div>
+                <button class="btn" onclick="backToDashboard()">返回主页 | Back to Dashboard</button>
+            </div>
+        </div>
+
+        <!-- Celebration Page -->
+        <div id="celebrationPage" class="hidden">
+            <div class="header">
+                <h1>🎉 恭喜完成21天旅程！</h1>
+                <h1>Congratulations on Completing 21 Days!</h1>
+            </div>
+
+            <div class="card celebration">
+                <h2>⭐ 你的成长之旅 | Your Growth Journey ⭐</h2>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number">21</div>
+                        <div class="stat-label">天坚持 | Days</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalMinutes">0</div>
+                        <div class="stat-label">分钟冥想 | Minutes</div>
+                    </div>
+                </div>
+
+                <h3 style="color: #8b7355; margin: 30px 0 15px;">💭 关键词云 | Keywords Cloud</h3>
+                <canvas id="wordcloud"></canvas>
+
+                <h3 style="color: #8b7355; margin: 30px 0 15px;">🔑 核心关键词 | Top Keywords</h3>
+                <div class="keywords" id="topKeywords"></div>
+
+                <button class="btn" onclick="startNewJourney()" style="margin-top: 30px;">
+                    开始新的21天 | Start New Journey ⭐
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal-overlay hidden" onclick="closeModalOnOverlay(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeSettings()">✕</button>
+            <h2>⚙️ 设置 | Settings</h2>
+            
+            <div class="settings-menu">
+                <div class="settings-option" onclick="resetToday()">
+                    <div class="settings-option-icon">🔄</div>
+                    <div class="settings-option-content">
+                        <div class="settings-option-title">重置今日打卡 | Reset Today</div>
+                        <div class="settings-option-desc">删除今天的冥想记录，重新开始今日打卡</div>
+                    </div>
+                </div>
+
+                <div class="settings-option" onclick="viewAllRecords()">
+                    <div class="settings-option-icon">📊</div>
+                    <div class="settings-option-content">
+                        <div class="settings-option-title">查看所有记录 | View All Records</div>
+                        <div class="settings-option-desc">查看你的完整冥想日志</div>
+                    </div>
+                </div>
+
+                <div class="settings-option" onclick="fullReset()">
+                    <div class="settings-option-icon">🗑️</div>
+                    <div class="settings-option-content">
+                        <div class="settings-option-title">完全重置 | Full Reset</div>
+                        <div class="settings-option-desc">清空所有数据，重新开始21天旅程</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Records Modal -->
+    <div id="recordsModal" class="modal-overlay hidden" onclick="closeModalOnOverlay(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeRecords()">✕</button>
+            <h2>📖 我的冥想日志 | My Records</h2>
+            <div class="records-list" id="recordsList"></div>
+        </div>
+    </div>
+
+    <!-- WordCloud2.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wordcloud2.js/1.2.2/wordcloud2.min.js"></script>
+
+    <script>
+        // ========== DATA MANAGEMENT ==========
+        const AFFIRMATIONS = [
+            { cn: "我值得拥有内心的平静与喜悦", en: "I deserve inner peace and joy" },
+            { cn: "我正在成为更好的自己", en: "I am becoming a better version of myself" },
+            { cn: "我接纳并爱我自己的全部", en: "I accept and love all parts of myself" },
+            { cn: "我的内在充满力量与智慧", en: "I am filled with inner strength and wisdom" },
+            { cn: "我信任生命的进程", en: "I trust the process of life" },
+            { cn: "我释放过去，拥抱当下", en: "I release the past and embrace the present" },
+            { cn: "我的心灵正在疗愈", en: "My spirit is healing" },
+            { cn: "我配得上所有美好", en: "I am worthy of all good things" },
+            { cn: "我选择平和与宁静", en: "I choose peace and tranquility" },
+            { cn: "我的潜能无限", en: "My potential is limitless" },
+            { cn: "我对自己温柔而有耐心", en: "I am gentle and patient with myself" },
+            { cn: "我正在创造我想要的生活", en: "I am creating the life I desire" },
+            { cn: "我的存在本身就有价值", en: "My existence itself has value" },
+            { cn: "我值得被爱与被看见", en: "I deserve to be loved and seen" },
+            { cn: "我信任我的直觉", en: "I trust my intuition" },
+            { cn: "我的心灵是自由的", en: "My spirit is free" },
+            { cn: "我每天都在成长", en: "I grow every single day" },
+            { cn: "我选择感恩与喜悦", en: "I choose gratitude and joy" },
+            { cn: "我的内在小孩是安全的", en: "My inner child is safe" },
+            { cn: "我是完整的，我是足够的", en: "I am whole, I am enough" },
+            { cn: "我拥抱生命中的所有可能性", en: "I embrace all possibilities in life" }
+        ];
+
+        // Initialize stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Data structure
+        let appData = {
+            goal: '',
+            startDate: null,
+            days: [], // Array of 21 day objects: { date, method, duration, gainNote, completed }
+            currentDayIndex: 0
+        };
+
+        // Timer variables
+        let timerInterval = null;
+        let timerSeconds = 0;
+        let timerRunning = false;
+        let timerPaused = false;
+
+        // ========== INITIALIZATION ==========
+        function init() {
+            createStars();
+            loadData();
+            
+            if (!appData.goal) {
+                showPage('welcomePage');
+            } else {
+                updateDashboard();
+                checkCompletion();
+                showPage('dashboardPage');
+            }
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('meditationAppData');
+            if (saved) {
+                appData = JSON.parse(saved);
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('meditationAppData', JSON.stringify(appData));
+        }
+
+        // ========== PAGE NAVIGATION ==========
+        function showPage(pageId) {
+            const pages = ['welcomePage', 'dashboardPage', 'meditationPage', 'gainNotePage', 'affirmationPage', 'celebrationPage'];
+            pages.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+
+        // ========== JOURNEY START ==========
+        function startJourney() {
+            const goal = document.getElementById('goalInput').value.trim();
+            if (!goal) {
+                alert('请输入你的目标 | Please enter your goal');
+                return;
+            }
+
+            appData.goal = goal;
+            appData.startDate = new Date().toISOString();
+            appData.days = Array(21).fill(null).map(() => ({
+                date: null,
+                method: '',
+                duration: 0,
+                gainNote: '',
+                completed: false
+            }));
+            appData.currentDayIndex = 0;
+
+            saveData();
+            updateDashboard();
+            showPage('dashboardPage');
+        }
+
+        // ========== DASHBOARD ==========
+        function updateDashboard() {
+            document.getElementById('goalDisplay').textContent = `🎯 ${appData.goal}`;
+            
+            const completed = appData.days.filter(d => d.completed).length;
+            const progress = Math.round((completed / 21) * 100);
+            
+            document.getElementById('completedDays').textContent = completed;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressBar').textContent = progress + '%';
+            
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            const calendar = document.getElementById('calendar');
+            calendar.innerHTML = '';
+            
+            // Headers
+            const days = ['一Mon', '二Tue', '三Wed', '四Thu', '五Fri', '六Sat', '日Sun'];
+            days.forEach(day => {
+                const header = document.createElement('div');
+                header.className = 'calendar-header';
+                header.textContent = day;
+                calendar.appendChild(header);
+            });
+            
+            // Get start day of week (0 = Sunday, 1 = Monday, etc.)
+            const startDate = new Date(appData.startDate);
+            let startDayOfWeek = startDate.getDay();
+            startDayOfWeek = startDayOfWeek === 0 ? 6 : startDayOfWeek - 1; // Convert to Monday = 0
+            
+            // Add empty cells before start
+            for (let i = 0; i < startDayOfWeek; i++) {
+                const empty = document.createElement('div');
+                calendar.appendChild(empty);
+            }
+            
+            // Add 21 days
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            for (let i = 0; i < 21; i++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'calendar-day';
+                dayDiv.textContent = i + 1;
+                
+                const dayDate = new Date(startDate);
+                dayDate.setDate(dayDate.getDate() + i);
+                dayDate.setHours(0, 0, 0, 0);
+                
+                if (appData.days[i].completed) {
+                    dayDiv.classList.add('completed');
+                }
+                
+                if (dayDate.getTime() === today.getTime()) {
+                    dayDiv.classList.add('today');
+                    appData.currentDayIndex = i;
+                }
+                
+                if (dayDate > today) {
+                    dayDiv.classList.add('future');
+                } else {
+                    dayDiv.onclick = () => viewDay(i);
+                }
+                
+                calendar.appendChild(dayDiv);
+            }
+        }
+
+        function viewDay(index) {
+            if (appData.days[index].completed) {
+                alert(`第${index + 1}天已完成\n冥想方式: ${appData.days[index].method}\n时长: ${formatTime(appData.days[index].duration)}\n收获: ${appData.days[index].gainNote}`);
+            } else {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                const startDate = new Date(appData.startDate);
+                const dayDate = new Date(startDate);
+                dayDate.setDate(dayDate.getDate() + index);
+                dayDate.setHours(0, 0, 0, 0);
+                
+                if (dayDate.getTime() === today.getTime()) {
+                    startMeditation();
+                }
+            }
+        }
+
+        // ========== MEDITATION SESSION ==========
+        function startMeditation() {
+            const dayIndex = appData.currentDayIndex;
+            if (appData.days[dayIndex].completed) {
+                alert('今天已经完成打卡了！| Already completed today!');
+                return;
+            }
+            
+            document.getElementById('currentDay').textContent = dayIndex + 1;
+            document.getElementById('currentDayEn').textContent = dayIndex + 1;
+            document.getElementById('methodInput').value = '';
+            resetTimer();
+            showPage('meditationPage');
+        }
+
+        function startTimer() {
+            const method = document.getElementById('methodInput').value.trim();
+            if (!method) {
+                alert('请输入今日冥想方式 | Please enter meditation method');
+                return;
+            }
+            
+            appData.days[appData.currentDayIndex].method = method;
+            
+            timerRunning = true;
+            timerPaused = false;
+            
+            document.getElementById('startTimerBtn').classList.add('hidden');
+            document.getElementById('pauseTimerBtn').classList.remove('hidden');
+            document.getElementById('endTimerBtn').disabled = false;
+            document.getElementById('endTimerBtn').style.opacity = '1';
+            document.getElementById('methodInput').disabled = true;
+            
+            timerInterval = setInterval(() => {
+                if (!timerPaused) {
+                    timerSeconds++;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            timerPaused = true;
+            document.getElementById('pauseTimerBtn').classList.add('hidden');
+            document.getElementById('resumeTimerBtn').classList.remove('hidden');
+        }
+
+        function resumeTimer() {
+            timerPaused = false;
+            document.getElementById('resumeTimerBtn').classList.add('hidden');
+            document.getElementById('pauseTimerBtn').classList.remove('hidden');
+        }
+
+        function endMeditation() {
+            if (timerSeconds < 10) {
+                alert('冥想时长太短了，至少需要10秒 | Meditation too short, at least 10 seconds needed');
+                return;
+            }
+            
+            clearInterval(timerInterval);
+            timerRunning = false;
+            
+            appData.days[appData.currentDayIndex].duration = timerSeconds;
+            appData.days[appData.currentDayIndex].date = new Date().toISOString();
+            
+            showPage('gainNotePage');
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerSeconds = 0;
+            timerRunning = false;
+            timerPaused = false;
+            updateTimerDisplay();
+            
+            document.getElementById('startTimerBtn').classList.remove('hidden');
+            document.getElementById('pauseTimerBtn').classList.add('hidden');
+            document.getElementById('resumeTimerBtn').classList.add('hidden');
+            document.getElementById('endTimerBtn').disabled = true;
+            document.getElementById('endTimerBtn').style.opacity = '0.5';
+            document.getElementById('methodInput').disabled = false;
+        }
+
+        function updateTimerDisplay() {
+            document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
+        }
+
+        function formatTime(seconds) {
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            const s = seconds % 60;
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        // ========== GAIN NOTE ==========
+        function saveGainNote() {
+            const note = document.getElementById('gainNoteInput').value.trim();
+            if (!note) {
+                alert('请记录你的收获 | Please record your gains');
+                return;
+            }
+            
+            appData.days[appData.currentDayIndex].gainNote = note;
+            appData.days[appData.currentDayIndex].completed = true;
+            
+            saveData();
+            showAffirmation();
+        }
+
+        // ========== AFFIRMATION ==========
+        function showAffirmation() {
+            const randomAffirmation = AFFIRMATIONS[Math.floor(Math.random() * AFFIRMATIONS.length)];
+            document.getElementById('affirmationText').innerHTML = `
+                <div style="font-size: 1.2em; margin-bottom: 10px;">${randomAffirmation.cn}</div>
+                <div style="font-size: 1em; opacity: 0.8;">${randomAffirmation.en}</div>
+            `;
+            showPage('affirmationPage');
+        }
+
+        function backToDashboard() {
+            updateDashboard();
+            checkCompletion();
+            showPage('dashboardPage');
+        }
+
+        // ========== COMPLETION CHECK ==========
+        function checkCompletion() {
+            const completed = appData.days.filter(d => d.completed).length;
+            if (completed === 21) {
+                showCelebration();
+            }
+        }
+
+        function showCelebration() {
+            // Calculate total minutes
+            const totalSeconds = appData.days.reduce((sum, day) => sum + day.duration, 0);
+            const totalMinutes = Math.round(totalSeconds / 60);
+            document.getElementById('totalMinutes').textContent = totalMinutes;
+            
+            // Extract keywords and create word cloud
+            const allNotes = appData.days.map(d => d.gainNote).join(' ');
+            generateWordCloud(allNotes);
+            
+            showPage('celebrationPage');
+        }
+
+        // ========== WORD CLOUD ==========
+        function generateWordCloud(text) {
+            // Simple keyword extraction (you can enhance this)
+            const words = text.toLowerCase()
+                .replace(/[^\u4e00-\u9fa5a-z\s]/g, ' ')
+                .split(/\s+/)
+                .filter(word => word.length > 1);
+            
+            // Count frequency
+            const frequency = {};
+            words.forEach(word => {
+                frequency[word] = (frequency[word] || 0) + 1;
+            });
+            
+            // Remove common words (stopwords)
+            const stopwords = ['的', '了', '是', '在', '我', '有', '和', '就', '不', '人', '都', '一', '一个', '上', '也', '很', 'the', 'is', 'and', 'to', 'of', 'a', 'in', 'that', 'it', 'was', 'for'];
+            stopwords.forEach(word => delete frequency[word]);
+            
+            // Convert to word cloud format
+            const wordList = Object.entries(frequency)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 50)
+                .map(([word, freq]) => [word, freq * 10]);
+            
+            // Display top keywords
+            const topKeywords = Object.entries(frequency)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 10);
+            
+            const keywordsContainer = document.getElementById('topKeywords');
+            keywordsContainer.innerHTML = topKeywords
+                .map(([word, freq]) => `<div class="keyword-tag">${word} (${freq})</div>`)
+                .join('');
+            
+            // Generate word cloud
+            const canvas = document.getElementById('wordcloud');
+            const colors = ['#d4a574', '#c89666', '#b8865e', '#a87656', '#98664e'];
+            
+            WordCloud(canvas, {
+                list: wordList,
+                gridSize: 10,
+                weightFactor: 3,
+                fontFamily: 'Microsoft YaHei, Arial, sans-serif',
+                color: () => colors[Math.floor(Math.random() * colors.length)],
+                rotateRatio: 0.3,
+                backgroundColor: '#fffef9',
+                drawOutOfBound: false
+            });
+        }
+
+        // ========== NEW JOURNEY ==========
+        function startNewJourney() {
+            if (confirm('确定要开始新的21天旅程吗？当前数据将被清除。\nStart a new 21-day journey? Current data will be cleared.')) {
+                localStorage.removeItem('meditationAppData');
+                appData = {
+                    goal: '',
+                    startDate: null,
+                    days: [],
+                    currentDayIndex: 0
+                };
+                showPage('welcomePage');
+            }
+        }
+
+        // ========== SETTINGS FUNCTIONS ==========
+        function openSettings() {
+            document.getElementById('settingsModal').classList.remove('hidden');
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsModal').classList.add('hidden');
+        }
+
+        function closeRecords() {
+            document.getElementById('recordsModal').classList.add('hidden');
+        }
+
+        function closeModalOnOverlay(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.add('hidden');
+            }
+        }
+
+        // Reset today's check-in
+        function resetToday() {
+            const dayIndex = appData.currentDayIndex;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const startDate = new Date(appData.startDate);
+            const dayDate = new Date(startDate);
+            dayDate.setDate(dayDate.getDate() + dayIndex);
+            dayDate.setHours(0, 0, 0, 0);
+
+            if (dayDate.getTime() !== today.getTime()) {
+                alert('只能重置今天的打卡！\nCan only reset today\'s check-in!');
+                return;
+            }
+
+            if (!appData.days[dayIndex].completed) {
+                alert('今天还没有打卡记录\nNo record for today yet');
+                closeSettings();
+                return;
+            }
+
+            if (confirm('确定要重置今天的打卡吗？这将删除今天的所有记录。\nReset today\'s check-in? This will delete all today\'s records.')) {
+                appData.days[dayIndex] = {
+                    date: null,
+                    method: '',
+                    duration: 0,
+                    gainNote: '',
+                    completed: false
+                };
+                saveData();
+                updateDashboard();
+                closeSettings();
+                alert('今日打卡已重置！\nToday\'s check-in has been reset!');
+            }
+        }
+
+        // View all records
+        function viewAllRecords() {
+            const recordsList = document.getElementById('recordsList');
+            const completedDays = appData.days.filter(d => d.completed);
+
+            if (completedDays.length === 0) {
+                recordsList.innerHTML = '<p style="text-align: center; color: #8b7355; padding: 20px;">还没有完成的打卡记录<br>No completed records yet</p>';
+            } else {
+                recordsList.innerHTML = completedDays.map((day, index) => {
+                    const actualDayNumber = appData.days.indexOf(day) + 1;
+                    const date = new Date(day.date);
+                    const dateStr = date.toLocaleDateString('zh-CN', { month: 'long', day: 'numeric' });
+                    const duration = formatTime(day.duration);
+
+                    return `
+                        <div class="record-item">
+                            <div class="record-header">
+                                <div class="record-day">第 ${actualDayNumber} 天 | Day ${actualDayNumber}</div>
+                                <div class="record-date">${dateStr}</div>
+                            </div>
+                            <div class="record-content">
+                                <strong>🧘‍♀️ 冥想方式 | Method:</strong><br>
+                                ${day.method}
+                            </div>
+                            <div class="record-content" style="margin-top: 10px;">
+                                <strong>📝 收获 | Gains:</strong><br>
+                                ${day.gainNote}
+                            </div>
+                            <div class="record-meta">
+                                ⏱️ 时长 Duration: ${duration}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            closeSettings();
+            document.getElementById('recordsModal').classList.remove('hidden');
+        }
+
+        // Full reset
+        function fullReset() {
+            const confirmed = confirm(
+                '⚠️ 警告 | WARNING\n\n' +
+                '这将删除所有数据，包括：\nThis will delete all data including:\n\n' +
+                '• 你的目标 | Your goal\n' +
+                '• 所有打卡记录 | All check-in records\n' +
+                '• 所有冥想笔记 | All meditation notes\n\n' +
+                '确定要继续吗？\nAre you sure?'
+            );
+
+            if (confirmed) {
+                const doubleConfirm = confirm(
+                    '最后确认 | Final Confirmation\n\n' +
+                    '真的要删除所有数据吗？此操作无法撤销！\n' +
+                    'Really delete all data? This cannot be undone!'
+                );
+
+                if (doubleConfirm) {
+                    localStorage.removeItem('meditationAppData');
+                    appData = {
+                        goal: '',
+                        startDate: null,
+                        days: [],
+                        currentDayIndex: 0
+                    };
+                    closeSettings();
+                    alert('✨ 所有数据已清空！准备开始新的旅程！\nAll data cleared! Ready for a new journey!');
+                    showPage('welcomePage');
+                }
+            }
+        }
+
+        // ========== START APP ==========
+        window.onload = init;
+
+        // Keep timer running even when page is in background
+        document.addEventListener('visibilitychange', () => {
+            if (timerRunning && !document.hidden) {
+                // Re-sync timer when page becomes visible again
+                updateTimerDisplay();
+            }
+        });
+    </script>
+</body>
+</html>
